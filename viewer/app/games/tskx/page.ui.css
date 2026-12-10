@@ -1,0 +1,244 @@
+/* TSKX 版式层：叠在 page.css 与 core 样式之后，只覆盖版式、密度与状态呈现。
+   页面结构、类名与 page.css 里被测试锁定的规则都不动。 */
+
+/* ---------- 页首工具条 ---------- */
+.sk-topbar { margin-bottom: 12px; }
+.sk-topbar .gud { padding: 5px 10px 5px 14px; }
+
+/* ---------- 剧情页：目录、放映台、选集三栏 ---------- */
+@media (min-width: 981px) {
+  #skStory .sk-story-body {
+    grid-template-columns: clamp(200px, 18vw, 240px) minmax(0, 1fr);
+    gap: 12px;
+  }
+  #skStory .sk-story-main {
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 23vw, 310px);
+    gap: 12px;
+  }
+}
+
+/* 章节行：集数与进度条固定一行，标题最多两行，行高不再随文案跳动。 */
+#skStory .sk-chapter {
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 1px 8px;
+  padding: 8px 38px 8px 6px;
+}
+#skStory .sk-chapter-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+#skStory .sk-chapter-meta {
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+}
+#skStory .sk-mini-bar {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 18px;
+  max-width: 54px;
+}
+
+/* 空转的放映台给一个明确的入口，而不是一块黑底。 */
+#skStory .sk-inline-player .sk-stage-center { gap: 14px; padding: 24px; }
+#skStory .sk-inline-player .sk-play {
+  width: 68px;
+  height: 68px;
+  box-shadow:
+    0 0 0 9px rgba(0, 212, 255, .07),
+    0 0 0 20px rgba(0, 212, 255, .03);
+}
+#skStory .sk-inline-player .sk-stage-center::after {
+  content: "点击播放本集";
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: rgba(214, 215, 255, .6);
+}
+#skStory .sk-inline-player .sk-stage-center:has(.sk-play[aria-disabled="true"])::after {
+  content: "该集暂不可播放";
+  color: rgba(214, 215, 255, .42);
+}
+
+/* ---------- 角色页：筛选条与卡片密度 ---------- */
+#skInlineFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+}
+#skInlineFilters .sk-filter-row { flex: none; }
+#skInlineFilters .sk-filter-label { width: auto; }
+
+.sk-card-body { gap: 5px; padding: 8px 10px 10px; }
+.sk-card-name { font-size: 13px; }
+.sk-card-meta { font-size: 10px; }
+
+/* 资源轨统一为「四列状态点 + 一行缺口摘要」。
+   此前四类齐全的卡压成一行、缺项的卡展开四行，同一行里高矮不齐；
+   现在所有卡都是两行，逐项说明仍留在每个状态点的 title 与 aria-label。 */
+.sk-card-body .sk-resource-rail {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px 4px;
+  padding-top: 6px;
+}
+.sk-card-body .sk-resource[data-state] {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 3px;
+  min-height: 0;
+  font-size: 9px;
+  line-height: 1.2;
+}
+.sk-card-body .sk-resource[data-state]::before {
+  width: 6px;
+  height: 6px;
+}
+.sk-card-body .sk-resource-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.sk-card-body .sk-resource-rail::after {
+  content: attr(data-summary);
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-dim);
+  font-size: 9px;
+  line-height: 1.4;
+}
+.sk-card-body .sk-resource-rail[data-summary-state="partial"]::after,
+.sk-card-body .sk-resource-rail[data-summary-state="pending"]::after { color: var(--accent); }
+.sk-card-body .sk-resource-rail[data-summary-state="missing"]::after { color: var(--fg-muted); }
+.sk-card-body .sk-resource-rail[data-summary-state="unknown"]::after { color: var(--danger); }
+
+/* ---------- 角色详情：下载入口 ---------- */
+/* 下载入口与下方内容导航同名，加下载箭头区分，避免当成第二组页签。 */
+.sk-detail-actions .sk-dl-btn::before {
+  content: "↓";
+  margin-inline-end: 3px;
+  font-size: 11px;
+  opacity: .55;
+}
+
+/* ---------- 全屏：横屏走系统全屏，竖屏把画面转 90° 铺满 ---------- */
+/* 全屏底色是不透明的，整屏模糊看不出效果却每帧都要合成一次。 */
+.sk-player.is-cinema { -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.sk-anim-max .sk-portrait-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* 竖屏下 16:9 画面只剩一条窄带（390×219），转 90° 让长边走视口高度：画面变 693×390。
+   舞台仍按自身宽度排版，theater-frame 的缩放由 JS 的 fit() 负责。
+   全屏（含不旋转的横屏）下 frame 失去高度来源会塌成 0，fit() 就量不到长边；
+   统一用 aspect-ratio 给它确定的高度，fit() 才有值可读。 */
+.sk-player.is-cinema.is-rotated .sk-player-screen { overflow: hidden; }
+.sk-player.is-cinema.is-rotated .sk-player-stage {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: min(100dvh, calc(100vw * 16 / 9));
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.sk-player.is-cinema .sk-player-stage .theater-frame {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.sk-anim-stage.is-maximized.is-rotated {
+  width: min(100dvh, calc(100vw * 16 / 9));
+  height: min(100vw, calc(100dvh * 9 / 16));
+  transform: rotate(90deg);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 760px) {
+  #skStory .sk-chapter { padding: 8px 38px 8px 6px; }
+  .sk-card-body { padding: 7px 8px 8px; }
+  .sk-card-body .sk-resource-rail::after { font-size: 8.8px; }
+  #skStory .sk-inline-player .sk-stage-center { gap: 10px; padding: 18px; }
+  #skStory .sk-inline-player .sk-play {
+    width: 52px;
+    height: 52px;
+    box-shadow:
+      0 0 0 6px rgba(0, 212, 255, .07),
+      0 0 0 13px rgba(0, 212, 255, .03);
+  }
+  #skStory .sk-inline-player .sk-stage-center::after { font-size: 10px; }
+}
+
+/* ---------- 窄屏：把首屏让给放映台与剧集列表 ---------- */
+/* 「剧情」大标题与页头页签重复，窄屏不再单独占 83px；仍留在无障碍树里。 */
+@media (max-width: 760px) {
+  #skStory .sk-page-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+
+/* 维护区（更新坞 + 批量下载/下载任务）默认收起成一行，点开才展开。
+   本机模式下它占 113px，而手机端真正要看的是放映台和剧集列表。 */
+.sk-tools-toggle { display: none; }
+/* 远程只读时按钮带 hidden；下面 display:flex 会盖掉它，必须显式让 hidden 生效。 */
+.sk-tools-toggle[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .sk-tools-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fg-muted);
+    font: inherit;
+    font-size: 12px;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sk-tools-toggle-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--fg-dim);
+  }
+  .sk-tools-toggle[data-state="available"] .sk-tools-toggle-dot { background: var(--accent); }
+  .sk-tools-toggle[data-state="error"] .sk-tools-toggle-dot { background: var(--danger); }
+  .sk-tools-toggle-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sk-tools-toggle-caret { flex: none; margin-inline-start: auto; }
+  .sk-tools-toggle[aria-expanded="true"] .sk-tools-toggle-caret { transform: rotate(180deg); }
+  .sk-tools-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .sk-topbar { margin-bottom: 8px; }
+  .sk-topbar.is-collapsed > :not(.sk-tools-toggle) { display: none; }
+}
+

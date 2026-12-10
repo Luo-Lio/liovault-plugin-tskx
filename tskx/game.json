@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "id": "tskx",
+  "name": "星騎士",
+  "catalog": {
+    "title": "闪耀星骑士",
+    "tagline": "剧情与角色",
+    "icon": "app/assets/games/tskx/icon.png",
+    "cover": "cover-sk",
+    "stats": ["剧情", "角色"],
+    "import": true,
+    "href": "/tskx"
+  },
+  "page": {
+    "title": "星騎士",
+    "tagline": "主线、角色与活动剧情，立绘与图鉴，过场演出、背景、图标，以及音乐、音效与语音。",
+    "hero": "Assets/AssetBundles/Adventure/BackGrounds/HighQuality/bg_adv_001_1.png",
+    "theme": {
+      "accent": "#8B7BFF",
+      "accentInk": "#0B0A14",
+      "glow": "#2A1F5C",
+      "mood": "dark"
+    },
+    "links": [],
+    "sections": [
+      {
+        "id": "story",
+        "label": "剧情",
+        "summary": "从脚本表提取的章节；主线、角色剧情与活动支线分开列出。",
+        "present": "chapters",
+        "match": {
+          "kinds": ["story"]
+        },
+        "buckets": [
+          {
+            "id": "main",
+            "label": "主线",
+            "match": {
+              "keyPrefix": "Assets/Adventure/MainScenario/"
+            }
+          },
+          {
+            "id": "character",
+            "label": "角色",
+            "match": {
+              "keyPrefix": "Assets/Adventure/ImportChara/"
+            }
+          },
+          {
+            "id": "event",
+            "label": "支线",
+            "match": {
+              "keyPrefix": "Assets/Adventure/"
+            }
+          },
+          {
+            "id": "catalog",
+            "label": "章节目录",
+            "match": {
+              "keyPrefix": "Assets/Adventure/Chapters/"
+            }
+          },
+          {
+            "id": "master",
+            "label": "章节主表",
+            "match": {
+              "keyPrefix": "Assets/Adventure/Master"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chara",
+        "label": "立绘",
+        "summary": "角色立绘、差分立绘、SD 立绘与妹妹立绘；都是 Spine 资源包，动起来需要播放层。",
+        "present": "gallery",
+        "match": {
+          "kinds": ["chara"]
+        },
+        "buckets": [
+          {
+            "id": "high",
+            "label": "角色立绘",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Characters/"
+            }
+          },
+          {
+            "id": "stills",
+            "label": "差分立绘",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Stills/"
+            }
+          },
+          {
+            "id": "sd",
+            "label": "SD 立绘",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/CharactersSD/"
+            }
+          },
+          {
+            "id": "sisters",
+            "label": "妹妹",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sisters/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "picturebook",
+        "label": "图鉴",
+        "summary": "图鉴里的立绘原图与徽章；缩略图缺失时直接显示原图。",
+        "present": "gallery",
+        "match": {
+          "kinds": ["picturebook"]
+        },
+        "buckets": [
+          {
+            "id": "still",
+            "label": "立绘",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/PictureBook/Still/"
+            }
+          },
+          {
+            "id": "emblem",
+            "label": "徽章",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/PictureBook/Emblem/"
+            }
+          },
+          {
+            "id": "window",
+            "label": "窗口底图",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/PictureBook/Window/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cutin",
+        "label": "过场",
+        "summary": "剧情与战斗里的过场图；序列帧按文件列出，合成播放留到播放器。",
+        "present": "gallery",
+        "match": {
+          "kinds": ["cutin"]
+        },
+        "buckets": [
+          {
+            "id": "characters",
+            "label": "角色过场",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Cutin/Characters/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "anim",
+        "label": "演出",
+        "summary": "抽卡演出、卡池影片与变身特效；影片用浏览器播放器直接放。",
+        "present": "list",
+        "match": {
+          "kinds": ["anim"]
+        },
+        "buckets": [
+          {
+            "id": "gacha",
+            "label": "抽卡演出",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/GachaCharaAnim/HighQuality/"
+            }
+          },
+          {
+            "id": "gacha_low",
+            "label": "抽卡演出（低清）",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/GachaCharaAnim/LowQuality/"
+            }
+          },
+          {
+            "id": "movie",
+            "label": "卡池影片",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/GachaCharaAnim/gachaMovie/"
+            }
+          },
+          {
+            "id": "transform",
+            "label": "变身特效",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/GachaCharaAnim/transform_eff/"
+            }
+          },
+          {
+            "id": "intro",
+            "label": "卡池入场",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/GachaCharaAnim/gacha_intro/"
+            }
+          },
+          {
+            "id": "cutin",
+            "label": "抽卡过场",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/GachaCharaAnim/Cutin/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "bg",
+        "label": "背景",
+        "summary": "剧情、战斗与任务用的背景图。",
+        "present": "gallery",
+        "match": {
+          "kinds": ["bg"]
+        },
+        "buckets": [
+          {
+            "id": "adv",
+            "label": "剧情背景",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Adventure/BackGrounds/"
+            }
+          },
+          {
+            "id": "battle",
+            "label": "战斗背景",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Battle/BG/"
+            }
+          },
+          {
+            "id": "quest",
+            "label": "任务背景",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Quest/"
+            }
+          },
+          {
+            "id": "chara",
+            "label": "角色页背景",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Background/"
+            }
+          },
+          {
+            "id": "sprite",
+            "label": "界面背景",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Bg/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "icon",
+        "label": "图标",
+        "summary": "角色头像、道具、装备、技能与称号图标。",
+        "present": "gallery",
+        "match": {
+          "kinds": ["icon"]
+        },
+        "buckets": [
+          {
+            "id": "chara",
+            "label": "头像",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Chara/"
+            }
+          },
+          {
+            "id": "item",
+            "label": "道具",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Item/"
+            }
+          },
+          {
+            "id": "equip",
+            "label": "装备",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Equip/"
+            }
+          },
+          {
+            "id": "skill",
+            "label": "技能",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Skill/"
+            }
+          },
+          {
+            "id": "trophy",
+            "label": "称号",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Trophy/"
+            }
+          },
+          {
+            "id": "type",
+            "label": "类型图标",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Icon/"
+            }
+          },
+          {
+            "id": "stamp",
+            "label": "印章",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Stamp/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sound",
+        "label": "声音",
+        "summary": "音乐、音效、环境音与角色语音；角色语音全量很大，按需取回。",
+        "present": "audio",
+        "match": {
+          "kinds": ["voice", "bgm", "se"]
+        },
+        "buckets": [
+          {
+            "id": "voice",
+            "label": "角色语音",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sound/Voice/"
+            }
+          },
+          {
+            "id": "bgvoice",
+            "label": "背景语音",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sound/BgVoice/"
+            }
+          },
+          {
+            "id": "bgm",
+            "label": "音乐",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sound/Bgm/"
+            }
+          },
+          {
+            "id": "se",
+            "label": "音效",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sound/Se/"
+            }
+          },
+          {
+            "id": "bgse",
+            "label": "环境音",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sound/BgSe/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ui",
+        "label": "界面",
+        "summary": "横幅、商店、推荐、抽卡与公告等界面素材，以及首页与剧情演出用的特效。",
+        "present": "list",
+        "match": {
+          "kinds": ["ui"]
+        },
+        "buckets": [
+          {
+            "id": "banner",
+            "label": "横幅",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Banner/"
+            }
+          },
+          {
+            "id": "shop",
+            "label": "商店",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Shop/"
+            }
+          },
+          {
+            "id": "recommend",
+            "label": "推荐",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Recommend/"
+            }
+          },
+          {
+            "id": "gacha",
+            "label": "抽卡",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/Gacha/"
+            }
+          },
+          {
+            "id": "notification",
+            "label": "公告",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/StartupNotification/"
+            }
+          },
+          {
+            "id": "event",
+            "label": "活动",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/EventQuest/"
+            }
+          },
+          {
+            "id": "worldraid",
+            "label": "世界战",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/WorldRaidEvent/"
+            }
+          },
+          {
+            "id": "minigame",
+            "label": "小游戏",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/MiniGame/"
+            }
+          },
+          {
+            "id": "tutorial",
+            "label": "教程",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/SubTutorial/"
+            }
+          },
+          {
+            "id": "common",
+            "label": "通用部件",
+            "match": {
+              "keyPrefix": "Assets/Sprites/Common/"
+            }
+          },
+          {
+            "id": "special",
+            "label": "特设站",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Sprites/SpecialSite/"
+            }
+          },
+          {
+            "id": "quest",
+            "label": "任务界面",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Quest/"
+            }
+          },
+          {
+            "id": "effects",
+            "label": "战斗特效",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Battle/Effects/"
+            }
+          },
+          {
+            "id": "adv_effects",
+            "label": "剧情演出",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Adventure/"
+            }
+          },
+          {
+            "id": "home",
+            "label": "首页",
+            "match": {
+              "keyPrefix": "Assets/AssetBundles/Prefab/Home/"
+            }
+          },
+          {
+            "id": "prefabs",
+            "label": "预制体",
+            "match": {
+              "keyPrefix": "Assets/Prefabs/"
+            }
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "label": "其他",
+        "summary": "字体与尚未归类的素材；未归类的会带段名标签，便于回头修分类。",
+        "present": "list",
+        "match": {
+          "kinds": ["font", "other"]
+        },
+        "buckets": [
+          {
+            "id": "font",
+            "label": "字体",
+            "match": {
+              "keyPrefix": "Assets/Fonts/"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "first_version_scope": {
+    "collect": "由 --kind/--section/--group/--prefix 指定，默认小范围(一个角色组 + 一个背景 + 一组 BGM);全量采集不在 M1 范围",
+    "kinds": ["story", "chara", "picturebook", "cutin", "anim", "bg", "icon", "voice", "bgm", "se", "ui", "font", "other"],
+    "deferred": [
+      "剧情(StoryProgram)属 M4",
+      "角色名与章节标题需要主数据接口，属于游戏模块的扩展数据来源"
+    ]
+  }
+}

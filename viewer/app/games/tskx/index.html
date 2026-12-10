@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-motion="on" data-remote="1">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f2ebdf" />
+<meta name="description" content="闪耀星骑士本地剧情与角色目录：149 个角色、295 套服装、本机资源状态与剧情播放。" />
+<title>闪耀星骑士 · 剧情与角色</title>
+<link rel="icon" href="../../assets/games/tskx/icon.png" />
+<script src="./theme.js"></script>
+<script src="../../core/r18-early.js"></script>
+<link rel="stylesheet" href="../../core/r18-mask.css" />
+<link rel="stylesheet" href="../../core/notice.css" />
+<link rel="stylesheet" href="./page.css" />
+<link rel="stylesheet" href="../../core/game-update-dock.css" />
+<link rel="stylesheet" href="../../core/batch-download.css" />
+<link rel="stylesheet" href="../../core/resource-import.css" />
+<link rel="stylesheet" href="./page.ui.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#skApp">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-back" href="/" aria-label="返回应用主页">
+      <svg class="od-icon od-icon-17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15.5 10H4.5M9.2 5.3 4.5 10l4.7 4.7" />
+      </svg>
+      <span>应用主页</span>
+    </a>
+    <span class="site-divider" aria-hidden="true"></span>
+    <a class="site-brand" href="/tskx" aria-label="返回闪耀星骑士游戏主页">
+      <span class="site-brand-icon" aria-hidden="true"></span>
+      <span class="site-brand-text">
+        <strong>闪耀星骑士</strong>
+      </span>
+    </a>
+    <nav class="sk-nav" aria-label="闪耀星骑士模块">
+      <a class="sk-tab" href="#/story" data-sk-tab="story">剧情</a>
+      <a class="sk-tab" href="#/characters" data-sk-tab="characters">角色</a>
+    </nav>
+    <div class="site-actions">
+      <div class="game-switch">
+        <button class="game-switch-btn" id="gameSwitchBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="gameSwitchMenu" aria-label="切换到其他游戏">
+          <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.6" y="6" width="14.8" height="9.4" rx="2.4" />
+            <path d="M6.4 10.7h2M7.4 9.7v2M12.4 10.2h.02M14.2 11.6h.02" />
+          </svg>
+          <span class="game-switch-label">切换游戏</span>
+          <svg class="game-switch-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.8 8.2 10 12.4l4.2-4.2" />
+          </svg>
+        </button>
+        <div class="game-switch-menu" id="gameSwitchMenu" role="menu" aria-label="其他游戏" hidden>
+        </div>
+      </div>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-pressed="true" aria-label="切换到深色">
+        <svg class="od-icon ic-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.4" />
+          <path d="M10 2.4v1.9M10 15.7v1.9M2.4 10h1.9M15.7 10h1.9M4.6 4.6l1.4 1.4M14 14l1.4 1.4M15.4 4.6L14 6M6 14l-1.4 1.4" />
+        </svg>
+        <svg class="od-icon ic-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15.6 12.4A6.2 6.2 0 0 1 7.6 4.4a6.2 6.2 0 1 0 8 8Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="sk-app" id="skApp" tabindex="-1">
+  <div class="sk-topbar">
+    <!-- 窄屏默认收起维护区：它在本机模式占 113px，而手机端要看的是放映台与剧集列表。 -->
+    <button type="button" class="sk-tools-toggle" id="skToolsToggle" aria-expanded="false" aria-controls="skUpdateDock skTopbarActions" data-state="idle">
+      <span class="sk-tools-toggle-dot" aria-hidden="true"></span>
+      <span class="sk-tools-toggle-text" id="skToolsToggleText">资源维护</span>
+      <svg class="od-icon od-icon-14 sk-tools-toggle-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 7.4 10 12.6l5.2-5.2" /></svg>
+    </button>
+    <div class="sk-update-host" id="skUpdateDock" data-game="tskx" hidden></div>
+    <div class="sk-topbar-actions" id="skTopbarActions" aria-label="页面工具">
+      <button type="button" class="sk-tool-btn" id="skBatchBtnStory" data-sk-tool="story" aria-haspopup="dialog" hidden>
+        <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2v9.2M6.4 9l3.6 3.6L13.6 9M4 16h12" /></svg>
+        批量下载
+      </button>
+      <button type="button" class="sk-tool-btn" id="skTasksBtnStory" data-sk-tool="story" aria-haspopup="dialog" hidden>
+        <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h9l3 3v9H4zM7.4 10.2l1.8 1.8 3.4-3.6" /></svg>
+        下载任务
+      </button>
+      <button type="button" class="sk-tool-btn" id="skBatchBtn" data-sk-tool="characters" aria-haspopup="dialog" aria-label="批量下载素材" hidden>
+        <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3.2v9.2M6.4 9l3.6 3.6L13.6 9M4 16h12" />
+        </svg>
+        批量下载
+      </button>
+      <button type="button" class="sk-tool-btn" id="skTasksBtn" data-sk-tool="characters" aria-haspopup="dialog" aria-label="下载任务" hidden>
+        <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4h9l3 3v9H4zM7.4 10.2l1.8 1.8 3.4-3.6" />
+        </svg>
+        下载任务
+        <span class="sk-filter-count" id="skTaskCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="sk-section" id="skStory" aria-labelledby="skStoryTitle">
+    <header class="sk-page-head">
+      <div class="sk-page-head-copy">
+        <h1 id="skStoryTitle">剧情</h1>
+      </div>
+    </header>
+
+    <div class="sk-story-mobile-controls">
+      <button class="sk-picker" id="skChapterPicker" type="button" aria-haspopup="dialog" aria-controls="skChapterSheet" aria-expanded="false" aria-label="选择剧情章节">
+        <span class="sk-picker-text">
+          <span class="sk-picker-kicker" id="skPickerKicker">第 1 部 · 星落篇</span>
+          <span class="sk-picker-value" id="skPickerValue">第 1 章 · 落星的夜晚</span>
+        </span>
+        <span class="sk-picker-caret" aria-hidden="true">
+          <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.8 8.2 10 12.4l4.2-4.2" />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <div class="sk-story-body">
+      <aside class="sk-chapters" aria-label="剧情章节">
+        <div class="sk-chapters-inner">
+          <div class="sk-seg" role="group" aria-label="剧情分类">
+            <button type="button" data-sk-arc="main" aria-pressed="true">主线</button>
+            <button type="button" data-sk-arc="event" aria-pressed="false">活动</button>
+          </div>
+          <label class="search sk-chapter-search">
+            <span class="search-icon" aria-hidden="true">
+              <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="4.6" /><path d="M12.6 12.6 16.4 16.4" /></svg>
+            </span>
+            <input id="skChapterSearch" name="sk-chapter-search" type="search" placeholder="搜索章节或活动…" aria-label="搜索剧情目录" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="sk-parts" id="skPartList" role="group" aria-label="主线分部"></div>
+          <p class="sk-list-cap" id="skChapterCap">第 1 部 · 星落篇</p>
+          <div class="sk-chapter-list" id="skChapterList"></div>
+          <nav class="sk-pagination sk-chapter-pagination" id="skChapterPagination" aria-label="剧情目录分页" hidden></nav>
+          <p class="sk-list-foot" id="skChapterFoot" aria-live="polite">2 章 · 12 集</p>
+        </div>
+      </aside>
+
+      <div class="sk-story-main">
+        <div class="sk-inline-player" role="group" aria-label="剧情播放器">
+          <div class="sk-stage" role="group" aria-label="剧情放映画面" aria-describedby="skStageSub">
+            <div class="sk-stage-top">
+              <span id="skStageChapter">本机剧情</span>
+              <span>STORY PLAYER / 16:9</span>
+            </div>
+            <div class="sk-stage-center">
+              <button class="sk-play" id="skStagePlay" type="button" aria-disabled="false" aria-label="播放当前剧情">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.4 4.6 15.2 10l-7.8 5.4Z" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sk-stage-caption">
+            <div class="sk-stage-caption-copy">
+              <h3 class="sk-stage-title" id="skStageTitle" aria-live="polite">读取本机剧情…</h3>
+              <p class="sk-stage-sub" id="skStageSub">读取本机剧情目录…</p>
+            </div>
+            <div class="sk-stage-footer">
+              <span id="skStageDur">—</span>
+              <span class="sk-stage-bar" aria-hidden="true"><i id="skStageBar"></i></span>
+              <span class="sk-stage-tag">本机播放</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-episodes" aria-live="polite">
+          <div class="sk-ep-head">
+            <div>
+              <h3 id="skChapterTitle">读取中…</h3>
+              <p class="sk-ep-desc" id="skChapterDesc">读取本机剧情目录…</p>
+            </div>
+            <div class="sk-ep-progress">
+              <span id="skChapterProgress">—</span>
+            </div>
+          </div>
+          <div class="sk-ep-list" id="skEpisodeList"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="sk-section" id="skCharacters" aria-labelledby="skCharsTitle" hidden>
+    <header class="sk-page-head" id="skPageHeadCharacters">
+      <div class="sk-page-head-copy">
+        <h1 id="skCharsTitle">角色</h1>
+        <p class="sk-roster-stats" id="skRosterStats" aria-live="polite">正在统计本机资源…</p>
+      </div>
+    </header>
+
+    <div id="skRoster">
+      <div class="sk-toolbar">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="9" cy="9" r="4.6" />
+            <path d="M12.6 12.6 16.4 16.4" />
+          </svg>
+        </span>
+        <input id="skSearch" name="sk-search" type="search" placeholder="搜索编号、名称、单位、CV…" aria-label="搜索角色" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <div class="sk-toolbar-actions">
+        <button class="sort-dir" id="skSortDir" type="button" aria-label="当前按编号升序，点击切换为降序">
+          <span class="sort-dir-key">编号</span>
+          <svg class="od-icon od-icon-14 sort-dir-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 4.2v11.6M5.8 11.6 10 15.8l4.2-4.2" />
+          </svg>
+          <span id="skSortDirLabel">升序</span>
+        </button>
+
+        <button class="sk-fav-toggle" id="skFavOnly" type="button" aria-pressed="false" aria-label="只看收藏">
+          <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" />
+          </svg>
+          <span class="sk-fav-label">仅收藏</span>
+          <span id="skFavOnlyCount">0</span>
+        </button>
+
+        <button class="sk-filter-btn" id="skFilterBtn" type="button" aria-haspopup="dialog">
+          <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 5.4h14M5.6 10h8.8M8.2 14.6h3.6" />
+          </svg>
+          筛选
+          <span class="sk-filter-count" id="skFilterCount" hidden>0</span>
+        </button>
+
+        <button class="sk-tool-btn" id="skSettingsBtn" type="button" aria-haspopup="dialog" aria-label="设置" hidden>
+          <svg class="od-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="2.4" />
+            <path d="M10 2.6v2M10 15.4v2M2.6 10h2M15.4 10h2M4.6 4.6l1.5 1.5M13.9 13.9l1.5 1.5M15.4 4.6l-1.5 1.5M6.1 13.9l-1.5 1.5" />
+          </svg>
+          设置
+        </button>
+      </div>
+    </div>
+
+    <div class="sk-filters" id="skInlineFilters" aria-label="角色筛选"></div>
+
+    <p class="sk-results" id="skResults" aria-live="polite" hidden></p>
+    <div class="sk-grid" id="skGrid" role="list" aria-label="按服装列出的角色档案"></div>
+    <div class="sk-empty" id="skEmpty" hidden>没有匹配的角色。<button class="link-btn" type="button" id="skResetFilters">清除筛选</button></div>
+    </div>
+
+    <div class="sk-char-detail" id="skCharDetail" hidden>
+      <div class="sk-detail-top">
+        <a class="sk-detail-back" href="#/characters">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15.5 10H4.5M9.2 5.3 4.5 10l4.7 4.7" />
+          </svg>
+          <span>角色档案</span>
+        </a>
+        <span class="sk-detail-code" id="skDetailCode">SSK-ARCHIVE / 001</span>
+      </div>
+
+      <header class="sk-detail-head">
+        <div class="sk-detail-title">
+          <h2 id="skDetailName" tabindex="-1">星骑士 001</h2>
+          <p class="sk-detail-sub" id="skDetailSub">读取中…</p>
+        </div>
+        <div class="sk-detail-actions">
+          <div class="sk-dl-cluster" id="skDetailDownloads" aria-label="单独下载该角色的素材" hidden>
+            <span class="sk-dl-label">
+              <svg class="sk-dl-glyph" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v8.2" /><path d="m6.6 8.2 3.4 3.4 3.4-3.4" /><path d="M4 14.5v1.2A1.3 1.3 0 0 0 5.3 17h9.4a1.3 1.3 0 0 0 1.3-1.3v-1.2" /></svg>
+              单独下载
+            </span>
+            <div class="sk-dl-group" role="group" aria-label="选择要下载的角色素材">
+              <button class="sk-dl-btn" id="skDlSprites" type="button">立绘</button>
+              <button class="sk-dl-btn" id="skDlAnimation" type="button">动画</button>
+              <button class="sk-dl-btn" id="skDlVoice" type="button">语音</button>
+              <div class="sk-dl-split">
+                <button class="sk-dl-btn" id="skDlStory" type="button" aria-label="下载角色剧情" aria-haspopup="menu" aria-expanded="false" aria-controls="skDlStoryMenu">剧情<svg class="sk-dl-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.8 7.8 4.2 4.2 4.2-4.2" /></svg></button>
+                <div class="sk-dl-menu" id="skDlStoryMenu" role="menu" aria-label="角色剧情下载选项" hidden>
+                  <button class="sk-dl-menu-item" id="skDlStoryAll" type="button" role="menuitem" data-sk-story-download="chapter">整章剧情</button>
+                  <button class="sk-dl-menu-item" id="skDlStoryR18" type="button" role="menuitem" data-sk-story-download="r18">仅 R18</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="sk-fav" id="skDetailFav" type="button" aria-pressed="false" aria-label="收藏角色">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 2.6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.9l5-.7z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="sk-detail-switchrail" aria-label="角色与服装选择">
+        <button class="sk-detail-drawer-toggle" id="skDetailDrawerToggle" type="button" aria-controls="skDetailDrawer" aria-expanded="true">
+          <span>角色与服装</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.8 7.4 10 12.6l5.2-5.2" />
+          </svg>
+        </button>
+        <div class="sk-detail-drawer" id="skDetailDrawer">
+          <div class="sk-char-switchbar" role="group" aria-label="角色切换">
+            <button class="sk-switch-step" id="skPrevChar" type="button" aria-label="上一个角色">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15.5 10H4.5M9.2 5.3 4.5 10l4.7 4.7" />
+              </svg>
+            </button>
+            <button class="sk-switch-main" id="skSwitchBtn" type="button" aria-label="切换角色" aria-haspopup="dialog" aria-expanded="false" aria-controls="skSwitchPop">
+              <span class="sk-switch-mark" id="skSwitchMark" aria-hidden="true">✦</span>
+              <strong class="sk-switch-name" id="skSwitchNow">—</strong>
+              <svg class="sk-switch-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.8 7.4 10 12.6l5.2-5.2" />
+              </svg>
+            </button>
+            <button class="sk-switch-step" id="skNextChar" type="button" aria-label="下一个角色">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 10h11M10.8 5.3 15.5 10l-4.7 4.7" />
+              </svg>
+            </button>
+
+            <div class="sk-switch-pop" id="skSwitchPop" role="dialog" aria-label="选择角色" tabindex="-1" hidden>
+              <div class="sk-switch-pop-head">
+                <label class="sk-switch-search">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="8.6" cy="8.6" r="4.7" />
+                    <path d="m12.2 12.2 3.4 3.4" />
+                  </svg>
+                  <input type="search" id="skSwitchSearch" name="sk-switch-search" placeholder="搜索编号、名称或单位…" autocomplete="off" spellcheck="false" aria-label="搜索角色" />
+                </label>
+                <span class="sk-switch-count" id="skSwitchCount" role="status">— 个角色</span>
+              </div>
+              <div class="sk-switch-list" id="skSwitchList" role="listbox" aria-label="角色列表"></div>
+              <p class="sk-switch-empty" id="skSwitchEmpty" hidden>没有匹配的角色，换个编号或名称试试。</p>
+            </div>
+          </div>
+
+          <div class="sk-outfit-picker" aria-labelledby="skOutfitTitle">
+            <div class="sk-outfit-head">
+              <h3 id="skOutfitTitle">服装</h3>
+              <span id="skOutfitCount">共 — 套</span>
+            </div>
+            <div class="sk-outfit-list" id="skVariants" role="group" aria-label="服装列表"></div>
+          </div>
+        </div>
+      </aside>
+
+      <nav class="sk-detail-nav" aria-label="角色内容导航">
+        <a href="#/characters" data-sk-detail-view="portrait">立绘</a>
+        <a href="#/characters" data-sk-detail-view="animation">动画</a>
+        <a href="#/characters" data-sk-detail-view="voice">语音</a>
+        <a href="#/characters" data-sk-detail-view="story">剧情</a>
+      </nav>
+
+      <div class="sk-detail-panels">
+        <section class="sk-detail-view" id="skPortraitPanel" data-sk-detail-panel="portrait" aria-labelledby="skIllustTitle">
+          <div class="sk-detail-block sk-media-block sk-art-block">
+            <div class="sk-media-col">
+              <div class="sk-block-head">
+                <h3 id="skIllustTitle">角色立绘</h3>
+                <span>SPINE</span>
+              </div>
+              <div class="sk-portrait-home" id="skPortraitHome" hidden></div>
+              <div class="sk-portrait sk-showcase" id="skShowcase">
+                <span class="sk-pid" id="skShowcaseId" aria-hidden="true">001</span>
+                <span class="sk-variant-badge" id="skVariantLabel">读取中…</span>
+                <div class="sk-zoom" id="skZoom" role="group" aria-label="立绘缩放" hidden>
+                  <button class="sk-zoom-btn" type="button" id="skZoomOut" aria-label="缩小立绘">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4.5 10h11" /></svg>
+                  </button>
+                  <button class="sk-zoom-btn sk-zoom-readout" type="button" id="skZoomReset" aria-label="复位立绘缩放">100%</button>
+                  <button class="sk-zoom-btn" type="button" id="skZoomIn" aria-label="放大立绘">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11" /></svg>
+                  </button>
+                  <button class="sk-zoom-btn sk-zoom-max" type="button" id="skZoomMax" aria-pressed="false" aria-label="全屏立绘">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h-4v4M12.5 3.5h4v4M7.5 16.5h-4v-4M12.5 16.5h4v-4" /></svg>
+                  </button>
+                </div>
+                <div class="sk-face-bar" id="skFaceBar" hidden>
+                  <span class="sk-face-label" id="skFaceLabel">表情</span>
+                  <div class="sk-face-list" id="skFaceList" role="group" aria-label="切换表情"></div>
+                </div>
+              </div>
+            </div>
+            <aside class="sk-media-side" aria-label="立绘版本">
+              <div class="sk-side-head">
+                <h4>立绘版本</h4>
+                <span id="skPortraitCount">—</span>
+              </div>
+              <div class="sk-portrait-variants" id="skPortraitVariants" role="group" aria-label="立绘版本"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="sk-detail-view" id="skAnimationPanel" data-sk-detail-panel="animation" aria-labelledby="skAnimTitle" hidden>
+          <div class="sk-detail-block sk-media-block sk-anim-block">
+            <div class="sk-media-col">
+              <div class="sk-block-head">
+                <h3 id="skAnimTitle">图鉴动画</h3>
+                <span id="skAnimCount">GALLERY ANIM / —</span>
+              </div>
+              <div class="sk-anim-home" id="skAnimHome" hidden></div>
+              <div class="sk-anim-stage" id="skAnimStage">
+                <div class="sk-anim-spine" id="skAnimSpine" hidden aria-hidden="true"></div>
+                <span class="sk-asset-status" id="skAnimStatus">读取本机图鉴动画…</span>
+                <button class="sk-play sk-anim-play" type="button" id="skAnimPlay" aria-disabled="true" aria-label="播放图鉴演出">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.4 4.6 15.2 10l-7.8 5.4Z" /></svg>
+                </button>
+                <button class="sk-anim-skip" type="button" id="skAnimSkip" aria-label="跳过图鉴演出" hidden>跳过</button>
+                <span class="sk-anim-tag" id="skAnimTag" aria-live="polite">等待骨架</span>
+                <div class="sk-speed" id="skAnimSpeed" role="group" aria-label="演出速度" hidden>
+                  <span class="sk-speed-label" id="skAnimSpeedLabel">速度 1×</span>
+                  <button class="sk-speed-btn" type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+                  <button class="sk-speed-btn" type="button" data-speed="0.75" aria-pressed="false">0.75×</button>
+                  <button class="sk-speed-btn" type="button" data-speed="1" aria-pressed="true">1×</button>
+                </div>
+                <button class="sk-stage-fs" type="button" id="skAnimFs" aria-pressed="false" aria-label="全屏动画">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h-4v4M12.5 3.5h4v4M7.5 16.5h-4v-4M12.5 16.5h4v-4" /></svg>
+                </button>
+              </div>
+            </div>
+            <aside class="sk-media-side" aria-label="图鉴演出列表">
+              <div class="sk-side-head">
+                <h4>演出类型</h4>
+                <span>选择后播放</span>
+              </div>
+              <div class="sk-anim-list" id="skAnimList" role="group" aria-label="图鉴演出类型"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="sk-detail-view" id="skVoicePanel" data-sk-detail-panel="voice" aria-labelledby="skVoiceTitle" hidden>
+          <div class="sk-detail-block sk-voice-block">
+            <div class="sk-block-head">
+              <h3 id="skVoiceTitle">语音</h3>
+              <span id="skVoiceCount">0 条</span>
+            </div>
+            <section class="sk-voice-library" aria-label="语音列表">
+              <div class="sk-side-head">
+                <h4>语音列表</h4>
+                <span>点击播放</span>
+              </div>
+              <div class="sk-voice-filters" id="skVoiceFilters" role="group" aria-label="语音分类"></div>
+              <div class="sk-voice-list" id="skVoiceList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="sk-detail-view" id="skStoryPanel" data-sk-detail-panel="story" aria-labelledby="skStoryBlockTitle" hidden>
+          <div class="sk-detail-block sk-media-block sk-story-block">
+            <div class="sk-media-col">
+              <div class="sk-block-head">
+                <h3 id="skStoryBlockTitle">角色剧情</h3>
+                <span id="skStoryCount">0 话</span>
+              </div>
+              <div class="sk-story-stage" role="group" aria-label="角色剧情播放器">
+                <span class="sk-story-copy" aria-live="polite">
+                  <span class="sk-voice-kicker" id="skStoryKicker">STORY — / —</span>
+                  <strong id="skStoryNow">读取本机角色剧情…</strong>
+                </span>
+                <button class="sk-play" type="button" aria-disabled="true" aria-label="播放角色剧情">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.4 4.6 15.2 10l-7.8 5.4Z" /></svg>
+                </button>
+                <span class="sk-story-meta">
+                  <span class="sk-time" id="skStoryTime">约 02:10</span>
+                </span>
+                <span class="sk-story-progress" aria-hidden="true"><i id="skStoryBar"></i></span>
+              </div>
+            </div>
+            <aside class="sk-media-side" aria-label="角色剧情列表">
+              <div class="sk-side-head">
+                <h4>剧情列表</h4>
+                <span id="skStoryListHint">点击切换</span>
+              </div>
+              <div class="sk-story-list" id="skStoryList"></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <p>官方标志与角色头像素材版权归 EXNOA LLC / Studio KUMASAN Inc.，仅用于本地演示。</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="sk-scrim" id="skSheetScrim" hidden></div>
+<div class="sk-portrait-scrim" id="skAnimScrim" hidden></div>
+<div class="sk-sheet" id="skFilterSheet" role="dialog" aria-modal="true" aria-labelledby="skFilterTitle" hidden>
+  <div class="sk-sheet-head">
+    <h2 id="skFilterTitle">筛选角色</h2>
+    <button class="icon-btn" id="skFilterClose" type="button" aria-label="关闭筛选">
+      <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M5.6 5.6 14.4 14.4M14.4 5.6 5.6 14.4" />
+      </svg>
+    </button>
+  </div>
+  <div class="sk-sheet-body" id="skFilterBody"></div>
+  <div class="sk-sheet-foot">
+    <button class="btn btn-ghost" id="skFilterReset" type="button">重置</button>
+    <button class="btn btn-solid" id="skFilterApply" type="button">查看角色</button>
+  </div>
+</div>
+
+<div class="sk-scrim" id="skChapterScrim" hidden></div>
+<div class="sk-scrim" id="skBatchScrim" hidden></div>
+<div class="sk-scrim" id="skTaskScrim" hidden></div>
+<div class="sk-scrim" id="skSettingsScrim" hidden></div>
+
+<div class="sk-sheet sk-chapter-drawer" id="skChapterSheet" role="dialog" aria-modal="true" aria-labelledby="skChapterSheetTitle" aria-describedby="skChapterSheetNote" hidden>
+  <div class="sk-sheet-head">
+    <div>
+      <h2 id="skChapterSheetTitle">选择章节</h2>
+      <p class="sk-sheet-note" id="skChapterSheetNote">主线 · 3 部 6 章</p>
+    </div>
+    <button class="icon-btn" id="skChapterClose" type="button" aria-label="关闭章节选择">
+      <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M5.6 5.6 14.4 14.4M14.4 5.6 5.6 14.4" />
+      </svg>
+    </button>
+  </div>
+  <div class="sk-seg sk-drawer-arc" role="group" aria-label="剧情分类">
+    <button type="button" data-sk-arc="main" aria-pressed="true">主线</button>
+    <button type="button" data-sk-arc="event" aria-pressed="false">活动</button>
+  </div>
+  <label class="search sk-chapter-search sk-chapter-sheet-search">
+    <span class="search-icon" aria-hidden="true">
+      <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="4.6" /><path d="M12.6 12.6 16.4 16.4" /></svg>
+    </span>
+    <input id="skChapterSheetSearch" name="sk-chapter-sheet-search" type="search" placeholder="搜索章节或活动…" aria-label="搜索剧情目录" autocomplete="off" spellcheck="false" />
+  </label>
+  <div class="sk-parts sk-chapter-sheet-parts" id="skChapterSheetPartList" role="group" aria-label="主线分部"></div>
+  <div class="sk-sheet-body" id="skChapterSheetBody"></div>
+  <nav class="sk-pagination sk-chapter-pagination" id="skChapterSheetPagination" aria-label="剧情目录分页" hidden></nav>
+</div>
+
+<div class="sk-sheet" id="skSettingsSheet" role="dialog" aria-modal="true" aria-labelledby="skSettingsTitle" hidden>
+  <div class="sk-sheet-head">
+    <div>
+      <h2 id="skSettingsTitle">设置</h2>
+      <p class="sk-sheet-note" id="skSettingsNote">保存在本机用户数据目录;端口与局域网改动立即生效</p>
+    </div>
+    <button class="icon-btn" id="skSettingsClose" type="button" aria-label="关闭设置">
+      <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M5.6 5.6 14.4 14.4M14.4 5.6 5.6 14.4" />
+      </svg>
+    </button>
+  </div>
+  <div class="sk-sheet-body">
+    <div class="sk-set-row">
+      <div class="sk-set-info">
+        <strong id="skSetPortLabel">监听端口</strong>
+        <span id="skSetPortHelp">1-65535;改后其它设备的访问地址随之变化</span>
+      </div>
+      <input class="sk-set-input" id="skSetPort" name="port" type="number" min="1" max="65535" step="1" inputmode="numeric" autocomplete="off" aria-labelledby="skSetPortLabel" aria-describedby="skSetPortHelp" />
+    </div>
+    <div class="sk-set-row">
+      <div class="sk-set-info">
+        <strong id="skSetLanLabel">局域网访问</strong>
+        <span id="skSetLanHelp">开启后，远程设备可浏览和播放资源。下载、更新、导入和设置仅限本机。</span>
+      </div>
+      <label class="sk-set-toggle"><input type="checkbox" id="skSetLan" name="lanEnabled" autocomplete="off" aria-labelledby="skSetLanLabel" aria-describedby="skSetLanHelp" /><span aria-hidden="true"></span></label>
+    </div>
+    <div class="sk-set-row">
+      <div class="sk-set-info">
+        <strong id="skSetLanAddrLabel">绑定地址</strong>
+        <span id="skSetLanAddrHelp">局域网开启时生效;0.0.0.0 = 全部网卡,或填本机某个网卡地址</span>
+      </div>
+      <input class="sk-set-input" id="skSetLanAddr" name="lanAddress" type="text" spellcheck="false" placeholder="示例：0.0.0.0…" inputmode="decimal" autocomplete="off" aria-labelledby="skSetLanAddrLabel" aria-describedby="skSetLanAddrHelp" />
+    </div>
+    <p class="sk-set-hint" id="skSettingsHint"></p>
+  </div>
+  <div class="sk-batch-foot">
+    <p class="sk-batch-summary" id="skSettingsLanUrl" aria-live="polite"></p>
+    <button class="sk-batch-start" id="skSettingsSave" type="button">保存</button>
+  </div>
+</div>
+<div class="sk-sheet" id="skBatchSheet" role="dialog" aria-modal="true" aria-labelledby="skBatchSheetTitle" aria-describedby="skBatchSheetNote skBatchExplain" hidden>
+  <div class="sk-sheet-head">
+    <div>
+      <h2 id="skBatchSheetTitle">批量下载素材</h2>
+      <p class="sk-sheet-note" id="skBatchSheetNote">选择角色素材，或多选剧情章节</p>
+    </div>
+    <button class="icon-btn" id="skBatchClose" type="button" aria-label="关闭批量下载">
+      <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M5.6 5.6 14.4 14.4M14.4 5.6 5.6 14.4" />
+      </svg>
+    </button>
+  </div>
+  <div class="sk-batch-tools">
+    <div class="sk-batch-mode" role="group" aria-label="批量下载模式">
+      <button type="button" class="sk-batch-mode-btn" data-sk-batch-mode="units" aria-pressed="true">角色素材</button>
+      <button type="button" class="sk-batch-mode-btn" data-sk-batch-mode="chapters" aria-pressed="false">剧情章节</button>
+    </div>
+    <label class="search sk-batch-search">
+      <span class="search-icon" aria-hidden="true">
+        <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="9" cy="9" r="4.6" />
+          <path d="M12.6 12.6 16.4 16.4" />
+        </svg>
+      </span>
+      <input id="skBatchSearch" name="sk-batch-search" type="search" placeholder="搜索名称、单位或编号…" aria-label="搜索批量下载角色" autocomplete="off" spellcheck="false" />
+    </label>
+    <p class="sk-batch-explain" id="skBatchExplain">剧情整章包包含全部话与剧情语音；R18 与普通话共用同一个章节包和场景素材，不能按集拆包，仅 R18 下载只带入 R18 话的场景与语音。图鉴语音可单独下载。已下载的语音、立绘、剧情、R18 与角色演出不可再勾选。</p>
+    <div class="sk-batch-bulk" data-sk-batch-tools="units">
+      <span class="sk-batch-hint">对当前搜索结果：</span>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="voice">全选语音</button>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="sprites">全选立绘</button>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="animation">全选角色演出</button>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="story">全选剧情</button>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="r18">全选含 R18 章节</button>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="clear">清空勾选</button>
+    </div>
+    <div class="sk-batch-bulk" data-sk-batch-tools="chapters" hidden>
+      <span class="sk-batch-hint">对当前搜索结果：</span>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="chapters">全选章节</button>
+      <button class="sk-batch-all" type="button" data-sk-batch-all="clear">清空勾选</button>
+      <span class="sk-batch-hint">章节行的单章下载仍保留，下载整章 bundle。</span>
+    </div>
+  </div>
+  <div class="sk-sheet-body" id="skBatchSheetBody"></div>
+  <div class="sk-batch-foot">
+    <p class="sk-batch-summary" id="skBatchSummary" aria-live="polite" role="status">未勾选任何内容</p>
+    <button class="sk-batch-start" id="skBatchStart" type="button" disabled>开始下载</button>
+  </div>
+</div>
+
+<div class="sk-sheet" id="skTaskSheet" role="dialog" aria-modal="true" aria-labelledby="skTaskSheetTitle" hidden>
+  <div class="sk-sheet-head">
+    <div>
+      <h2 id="skTaskSheetTitle">下载任务</h2>
+      <p class="sk-sheet-note" id="skTaskSheetNote">任务在本机服务后台执行,刷新页面不影响进行中的任务</p>
+    </div>
+    <button class="icon-btn" id="skTaskClose" type="button" aria-label="关闭下载任务">
+      <svg class="od-icon od-icon-16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M5.6 5.6 14.4 14.4M14.4 5.6 5.6 14.4" />
+      </svg>
+    </button>
+  </div>
+  <div class="sk-task-settings" id="skTaskSettings" hidden>
+    <div class="sk-task-setting-grid">
+      <div class="sk-task-setting">
+        <label for="skTaskWorkers">下载并发</label>
+        <span class="sk-task-setting-control">
+          <input class="sk-set-input" id="skTaskWorkers" name="downloadWorkers" type="number" min="1" max="32" step="1" inputmode="numeric" placeholder="16…" autocomplete="off" aria-describedby="skTaskSettingsHint" />
+          <button class="sk-mini-btn" id="skTaskWorkersSave" type="button">保存并发</button>
+        </span>
+      </div>
+      <div class="sk-task-setting">
+        <label for="skTaskRetention">任务记录保留</label>
+        <select class="sk-set-input" id="skTaskRetention" name="taskRetentionDays" autocomplete="off" aria-describedby="skTaskSettingsHint">
+          <option value="3">3 天</option>
+          <option value="7" selected>7 天</option>
+          <option value="30">30 天</option>
+        </select>
+      </div>
+    </div>
+    <p class="sk-task-settings-hint" id="skTaskSettingsHint" role="status" aria-live="polite"></p>
+  </div>
+  <div class="sk-task-check-row">
+    <p class="sk-batch-summary">下载任务跟随本地清单;官方发新版本时点一下把清单刷到最新。</p>
+    <button class="sk-mini-btn" id="skTaskCheckBtn" type="button">检查官方更新</button>
+  </div>
+  <div class="sk-sheet-body" id="skTaskSheetBody"></div>
+</div>
+<div class="sk-sr-only" id="skTaskAnnouncement" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<div class="sk-player" id="skPlayer" role="dialog" aria-modal="true" aria-labelledby="skPlayerTitle" tabindex="-1" hidden>
+  <div class="sk-player-panel">
+    <header class="sk-player-head">
+      <div class="sk-player-brand">
+        <p class="sk-player-kicker">TSKX / STORY PLAYER</p>
+        <h2 id="skPlayerTitle">剧情播放</h2>
+        <p class="sk-player-meta" id="skPlayerMeta"></p>
+      </div>
+      <button class="sk-player-fs" id="skPlayerFs" type="button" aria-pressed="false" aria-label="全屏播放">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5h-4v4M12.5 3.5h4v4M7.5 16.5h-4v-4M12.5 16.5h4v-4" /></svg>
+        <span id="skPlayerFsText">全屏</span>
+      </button>
+      <button class="sk-player-close" id="skPlayerClose" type="button" aria-label="关闭剧情播放器">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2" /></svg>
+        <span id="skPlayerCloseText">关闭</span>
+      </button>
+    </header>
+    <div class="sk-player-screen">
+      <div class="sk-player-stage" id="skPlayerStage"></div>
+      <div class="sk-player-overlay" id="skPlayerLoading">
+        <span class="sk-player-spinner" aria-hidden="true"></span>
+        <p>正在装载本机剧本与舞台…</p>
+      </div>
+      <div class="sk-player-overlay sk-player-error" id="skPlayerError" role="alert" hidden></div>
+    </div>
+    <footer class="sk-player-foot">
+      <p class="sk-player-status" id="skPlayerStatus" role="status" aria-live="polite">等待舞台就绪</p>
+      <p class="sk-player-tip">打开后自动连播 · 点舞台推进 · AUTO 切换自动 · Esc 关闭</p>
+    </footer>
+  </div>
+</div>
+
+<script src="/vendor/spine/spine-webgl.js"></script>
+<script type="module" src="./page.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "source": "https://twinklestarknights.wikiru.jp/index.php?%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%B8%80%E8%A6%A7",
+  "fetchedAt": "2026-11-13",
+  "note": "按游戏内部 unitId 登记。Wiki 编号与内部编号存在偏移（例如 Wiki 004005 对应内部 1004007），不要按编号换算；以角色名与实装行人工对回。",
+  "units": {
+    "1004007": {
+      "title": "爆誕見習いメイド",
+      "characterName": "アポロ",
+      "wikiId": "004005",
+      "release": "2026-11-11",
+      "source": "wiki"
+    },
+    "1034003": {
+      "title": "野望を抱く魔将",
+      "characterName": "カティア",
+      "wikiId": "034003",
+      "release": "2026-11-06",
+      "source": "wiki"
+    },
+    "1038004": {
+      "title": "営みを愛する魔将",
+      "characterName": "イクシリオン",
+      "wikiId": "038004",
+      "release": "2026-10-30",
+      "source": "wiki"
+    },
+    "1122002": {
+      "title": "空神メイド化計画",
+      "characterName": "クーシェン",
+      "wikiId": "122002",
+      "release": "2026-11-11",
+      "source": "wiki"
+    },
+    "1124003": {
+      "title": "お祭り天使の舞台",
+      "characterName": "ラクシャ",
+      "wikiId": "124002",
+      "release": "2026-10-22",
+      "source": "wiki"
+    }
+  }
+}
