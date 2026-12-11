@@ -205,6 +205,62 @@ def test_transform_story_removes_library_only_and_marks_all_pending():
     assert result["counts"]["playableChapters"] == result["counts"]["playableEpisodes"] == 0
 
 
+def test_transform_story_keeps_catalog_only_official_chapters():
+    """官方目录新增、离线主表未登记的章节要保留为待下载，而不是按本地章删掉。"""
+    source = {
+        "libraryOnly": [
+            "MainScenario0006", "HomeEventScenario0001", "LocalChapter",
+        ],
+        "counts": {},
+        "chapters": [
+            {
+                "chapterAsset": "MainScenario0006", "area": "main", "title": "官方主线",
+                "playable": True,
+                "episodes": [{"chapterAsset": "MainScenario0006", "playable": True}],
+            },
+            {
+                "chapterAsset": "HomeEventScenario0001", "area": "event", "title": "官方活动",
+                "playable": True,
+                "episodes": [{"chapterAsset": "HomeEventScenario0001", "playable": True}],
+            },
+            {
+                "chapterAsset": "LocalChapter", "area": "event", "title": "本地章",
+                "playable": True,
+                "episodes": [{"chapterAsset": "LocalChapter", "playable": True}],
+            },
+        ],
+        "main": {"parts": []},
+        "event": {"events": []},
+        "chara": {"characters": []},
+        "episodes": [
+            {"chapterAsset": "MainScenario0006", "playable": True},
+            {"chapterAsset": "HomeEventScenario0001", "playable": True},
+            {"chapterAsset": "LocalChapter", "playable": True},
+        ],
+    }
+
+    result = transform_story(
+        source, {"MainScenario0006", "HomeEventScenario0001"}
+    )
+
+    assert [row["chapterAsset"] for row in result["chapters"]] == [
+        "MainScenario0006", "HomeEventScenario0001",
+    ]
+    assert all(row["playable"] is False for row in result["chapters"])
+    assert all(
+        row["completionStatus"] == "download-pending"
+        for row in result["chapters"]
+    )
+    assert result["libraryOnly"] == []
+    # 官方主线章没有部号，放进「其他章节」，页面才看得到。
+    extra = result["main"]["parts"][-1]
+    assert extra["partNumber"] is None
+    assert [row["chapterAsset"] for row in extra["chapters"]] == ["MainScenario0006"]
+    assert [row["chapterAsset"] for row in result["episodes"]] == [
+        "MainScenario0006", "HomeEventScenario0001",
+    ]
+
+
 def test_enrich_story_assets_fills_bgm_stills_sprites_and_event_parts(tmp_path: Path):
     story_root = tmp_path / "story"
     _write_json(tmp_path / "derived" / "chara-table.json", {"characters": [

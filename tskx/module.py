@@ -1656,6 +1656,7 @@ class TskxModule:
             )
             catalog_rows.append({
                 "chapter": chapter,
+                "area": area,
                 "title": display_title,
                 "titleSource": "official-bundle" if title else status,
                 "completionStatus": status,
@@ -2654,11 +2655,21 @@ class TskxModule:
         entries = list(getattr(index, "entries", []) or [])
         coverage = set(self.official_unit_ids) if self.official_unit_ids is not None else None
         aliases = chapter_aliases(story)
+        # 角色总览以官方清单为准：目录里已有完整角色美术、本代还没下载的
+        # 单位也要建卡（文件缺失时由页面的下载入口补）。只看本地索引会把
+        # 新角色藏到用户手动下载之后。
+        manifest_entries = (self.download_manifest or {}).get("entries", [])
+        art_entries = [
+            *entries,
+            *(manifest_entries if isinstance(manifest_entries, list) else []),
+        ]
         chapters = chapter_units((self.download_manifest or {}).get("entries", [])
                                  if coverage is not None else entries)
+        character_art = character_art_units(art_entries, official=coverage)
         units = qualified_rows(
             book, coverage, chapters, aliases,
-            character_art=character_art_units(entries), discover=True,
+            character_art=character_art,
+            discover=True,
             use_saved_chapters=coverage is None,
         )
         self._fill_character_chapter_units(units)
@@ -2706,7 +2717,10 @@ class TskxModule:
             source["qualifiedUnitIds"] = sorted(units, key=int)
         book["source"] = source
         book["units"] = [units[uid] for uid in sorted(units, key=int)]
-        merged_book = merge_book({}, book, entries, aliases=aliases)
+        merged_book = merge_book(
+            {}, book, entries, aliases=aliases,
+            character_art=character_art,
+        )
         if self.story_sync:
             story.setdefault("chapters", [])
             if not isinstance(story["chapters"], list):

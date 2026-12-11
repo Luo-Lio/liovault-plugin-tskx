@@ -105,11 +105,26 @@ def _mark_episode(episode: dict[str, Any], library_only: set[str]) -> bool:
     return True
 
 
-def transform_story(document: Mapping[str, Any]) -> dict[str, Any]:
-    """移除本地专有章节，并将所有保留目录状态标记为待下载。"""
+def transform_story(
+    document: Mapping[str, Any], official_chapters: set[str] | None = None
+) -> dict[str, Any]:
+    """移除本地专有章节，并将所有保留目录状态标记为待下载。
+
+    离线导入会把「目录里有、三份主表没登记」的章节记进 ``libraryOnly``。其中
+    一部分其实是官方目录新增的章节，只是本地主表落后；这类章节必须留下，否则
+    新剧情永远不会出现在总览。调用方传入官方目录的章节集合后，只删除不在该
+    集合里的 ``libraryOnly`` 章节。
+    """
     story = copy.deepcopy(dict(document))
+    official = {
+        str(value) for value in (official_chapters or ()) if isinstance(value, str)
+    }
     raw_only = story.get("libraryOnly")
-    library_only = {str(value) for value in raw_only if isinstance(value, str)} if isinstance(raw_only, list) else set()
+    library_only = (
+        {str(value) for value in raw_only if isinstance(value, str)}
+        if isinstance(raw_only, list) else set()
+    )
+    library_only -= official
 
     chapters = story.get("chapters")
     if isinstance(chapters, list):
@@ -161,6 +176,30 @@ def transform_story(document: Mapping[str, Any]) -> dict[str, Any]:
             episode for episode in episodes
             if isinstance(episode, dict) and _mark_episode(episode, library_only)
         ]
+    # 官方目录新增、但三份主表没有部/章归属的主线章节只存在于扁平
+    # ``chapters``。页面主线视图只读 ``main.parts``，这里补一个「其他章节」
+    # 组把它们显示出来；运行期重建也会按同样的空部号归组。
+    if isinstance(story.get("chapters"), list):
+        main = story.get("main")
+        if isinstance(main, dict) and isinstance(main.get("parts"), list):
+            covered = {
+                _chapter_asset(chapter)
+                for part in main["parts"] if isinstance(part, dict)
+                for chapter in (part.get("chapters") or []) if isinstance(chapter, dict)
+            }
+            extra_main = [
+                chapter for chapter in story["chapters"]
+                if isinstance(chapter, dict)
+                and chapter.get("area") == "main"
+                and _chapter_asset(chapter)
+                and _chapter_asset(chapter) not in covered
+                and _chapter_asset(chapter) in official
+            ]
+            if extra_main:
+                main["parts"].append({
+                    "partNumber": None,
+                    "chapters": extra_main,
+                })
     story["libraryOnly"] = []
 
     counts = story.setdefault("counts", {})
@@ -362,6 +401,14 @@ def build_seed(library_root: Path, download_index: Path, out: Path) -> dict[str,
     story_catalog = game_root / "story" / "catalog.json"
     if not story_catalog.is_file():
         raise BuildSeedError(f"缺少章节标题清单: {story_catalog}")
+    catalog_doc = _read_json(story_catalog)
+    if not isinstance(catalog_doc, Mapping) or not isinstance(catalog_doc.get("entries"), list):
+        raise BuildSeedError("story/catalog.json entries 必须是数组")
+    official_chapters = {
+        str(row["chapter"])
+        for row in catalog_doc["entries"]
+        if isinstance(row, Mapping) and isinstance(row.get("chapter"), str)
+    }
     native_entry = next(
         (
             entry
@@ -435,7 +482,7 @@ def build_seed(library_root: Path, download_index: Path, out: Path) -> dict[str,
     slim_index = seed_pack.strip_index(index, keep_paths)
     if len(slim_index["entries"]) != len(index.get("entries", [])):
         raise BuildSeedError("裁剪索引条目数发生变化")
-    rewritten_story = transform_story(story_doc)
+    rewritten_story = transform_story(story_doc, official_chapters)
     enrich_story_assets(rewritten_story, game_root / "story")
     rewritten_coverage = transform_coverage(coverage_doc, index, download_doc)
     availability = copy.deepcopy(availability)

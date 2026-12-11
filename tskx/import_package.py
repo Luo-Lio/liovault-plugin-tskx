@@ -443,8 +443,14 @@ def merge_book(
     local: dict[str, Any] | None,
     entries: list[IndexEntry],
     *, aliases: dict[str, str] | None = None, local_chapters: set[str] | None = None,
+    character_art: set[str] | None = None,
 ) -> dict[str, Any]:
-    """按最终索引裁剪单位表，并合并本地已有单位与角色。"""
+    """按最终索引裁剪单位表，并合并本地已有单位与角色。
+
+    ``character_art`` 是调用方已按官方清单核实的完整角色美术单位。重建流程
+    会在本代索引之外读取下载清单，那里才有尚未下载的立绘；不传时只能按
+    ``entries`` 重新计算，未下载单位会被重新判掉。
+    """
     chara_groups = _entry_groups(entries, "chara")
     icons = _unit_icons(entries)
     voices = _unit_voices(entries)
@@ -461,7 +467,8 @@ def merge_book(
     package_official_ids = _official_unit_ids(package)
     local_book = local if isinstance(local, dict) else {}
     local_official_ids = _official_unit_ids(local_book)
-    character_art = character_art_units(entries)
+    if character_art is None:
+        character_art = character_art_units(entries)
     official_ids = (
         local_official_ids
         if local_official_ids is not None

@@ -477,6 +477,46 @@ def test_character_art_units_requires_single_avatar_and_still_or_sd():
     assert character_art_units(entries) == {"1001001", "1001002", "12345678"}
 
 
+def test_character_art_units_accepts_thumb_006_for_official_unit():
+    """Thumb_006 头像只对官方单位表内的单位生效，杂兵仍被排除。"""
+    entries = [_icon("1004001", thumb="Thumb_006"), _still("1004001")]
+
+    assert character_art_units(entries) == set()
+    assert character_art_units(entries, official={"1004001"}) == {"1004001"}
+    assert character_art_units(entries, official={"1001001"}) == set()
+
+
+def test_build_derived_adds_official_complete_art_without_download(tmp_path: Path):
+    """官方清单里有完整角色美术、本代尚未下载时，角色目录也要建卡。"""
+    manifest = _complete_download_manifest(
+        unitResourceIds=["1004001"],
+        entries=[
+            {
+                "key": "Assets/AssetBundles/Sprites/Chara/Thumb_006/"
+                       "chara_1004001_2_1.png",
+                "kind": "icon",
+                "group": "chara_1004001_2_1",
+            },
+            {
+                "key": "Assets/AssetBundles/Stills/st_1004001/st_1004001.png",
+                "kind": "chara",
+                "group": "st_1004001",
+            },
+        ],
+    )
+    module = TskxModule(
+        download_manifest=manifest,
+        official_unit_ids=["1004001"],
+    )
+
+    payloads = module.build_derived(_index([]), tmp_path)
+
+    book = json.loads(payloads["book.json"].decode("utf-8"))
+    row = next(row for row in book["units"] if str(row["unitId"]) == "1004001")
+    assert row["unitEvidence"] == "character-art"
+    assert row["_catalog_discovered"] is True
+
+
 def test_character_art_discovers_units_in_qualification_and_package_merge():
     unit_id = "1004001"
     entries = [_icon(unit_id), _still(unit_id)]
