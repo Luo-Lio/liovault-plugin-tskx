@@ -2665,7 +2665,7 @@ class TskxModule:
         ]
         chapters = chapter_units((self.download_manifest or {}).get("entries", [])
                                  if coverage is not None else entries)
-        character_art = character_art_units(art_entries, official=coverage)
+        character_art = character_art_units(art_entries)
         units = qualified_rows(
             book, coverage, chapters, aliases,
             character_art=character_art,

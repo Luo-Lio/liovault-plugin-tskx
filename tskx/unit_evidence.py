@@ -40,14 +40,14 @@ def chapter_units(entries):
     return result
 
 
-def character_art_units(entries, *, official=None):
+def character_art_units(entries):
     """Return official units with both a solo avatar and still/SD artwork.
 
-    ``Thumb_006`` 里混有杂兵图标与少量真实角色头像（例如只有这套图标的
-    1004001）。默认不认这套头像；调用方传入官方单位表后，只对表内单位采用，
-    再与 still/SD 美术取交集，避免把杂兵收进角色目录。
+    ``Thumb_006`` is a nine-panel thumbnail sheet, not a solo avatar.  Its
+    entries are always ignored, including when the unit is in the official
+    resource coverage.  A unit still needs still/SD artwork in addition to a
+    non-``Thumb_006`` avatar.
     """
-    official_ids = {str(value) for value in official} if official is not None else None
     avatars = set()
     artwork = set()
     for entry in entries:
@@ -59,11 +59,8 @@ def character_art_units(entries, *, official=None):
             continue
         if kind == "icon":
             if match := _ART_AVATAR.fullmatch(key):
-                unit_id = match[1]
-                if "Thumb_006" not in key.split("/") or (
-                    official_ids is not None and unit_id in official_ids
-                ):
-                    avatars.add(unit_id)
+                if "Thumb_006" not in key.split("/"):
+                    avatars.add(match[1])
             for pattern in _ART_SD[1:]:
                 if match := pattern.fullmatch(key):
                     artwork.add(match[1])

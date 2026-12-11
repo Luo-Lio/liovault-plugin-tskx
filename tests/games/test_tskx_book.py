@@ -477,17 +477,18 @@ def test_character_art_units_requires_single_avatar_and_still_or_sd():
     assert character_art_units(entries) == {"1001001", "1001002", "12345678"}
 
 
-def test_character_art_units_accepts_thumb_006_for_official_unit():
-    """Thumb_006 头像只对官方单位表内的单位生效，杂兵仍被排除。"""
-    entries = [_icon("1004001", thumb="Thumb_006"), _still("1004001")]
+def test_character_art_units_rejects_thumb_006_avatar():
+    """Thumb_006 九宫格对正式单位和杂兵都不构成单人头像。"""
+    entries = [
+        _icon("1004001", thumb="Thumb_006"), _still("1004001"),
+        _icon("1900001", thumb="Thumb_006"), _still("1900001"),
+    ]
 
     assert character_art_units(entries) == set()
-    assert character_art_units(entries, official={"1004001"}) == {"1004001"}
-    assert character_art_units(entries, official={"1001001"}) == set()
 
 
-def test_build_derived_adds_official_complete_art_without_download(tmp_path: Path):
-    """官方清单里有完整角色美术、本代尚未下载时，角色目录也要建卡。"""
+def test_build_derived_does_not_discover_thumb_006_with_still(tmp_path: Path):
+    """只有 Thumb_006 与静帧时，1004001 不得被 discover=True 补进目录。"""
     manifest = _complete_download_manifest(
         unitResourceIds=["1004001"],
         entries=[
@@ -512,9 +513,7 @@ def test_build_derived_adds_official_complete_art_without_download(tmp_path: Pat
     payloads = module.build_derived(_index([]), tmp_path)
 
     book = json.loads(payloads["book.json"].decode("utf-8"))
-    row = next(row for row in book["units"] if str(row["unitId"]) == "1004001")
-    assert row["unitEvidence"] == "character-art"
-    assert row["_catalog_discovered"] is True
+    assert all(str(row["unitId"]) != "1004001" for row in book["units"])
 
 
 def test_character_art_discovers_units_in_qualification_and_package_merge():
